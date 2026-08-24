@@ -1,0 +1,20 @@
+[
+    {
+        "nome": "Café Bourbon Amarelo 250g",
+        "preco": 34.90,
+        "imagem": "Café-Burbon Amarelo.webp",
+        "descricao": "Grãos 100% arábica, torra média, com notas de caramelo e frutas amarelas. Torrado em pequenos lotes toda semana."
+    },
+    {
+        "nome": "Moedor Manual Inox",
+        "preco": 89.90,
+        "imagem": "Moedor de café.jpg",
+        "descricao": "Moedor de café manual com mecanismo cerâmico ajustável, ideal para métodos coados e prensa francesa."
+    },
+    {
+        "nome": "Prensa Francesa 600ml",
+        "preco": 79.90,
+        "imagem": "Jarra de vidro.jpg",
+        "descricao": "Jarra em vidro borossilicato com estrutura em aço inox, prepara até 4 xícaras de café encorpado."
+    }
+]

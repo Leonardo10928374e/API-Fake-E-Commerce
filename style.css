@@ -1,0 +1,423 @@
+:root {
+    --marrom-escuro: #3E2723;
+    --marrom-medio: #6D4C41;
+    --areia: #F4E9DA;
+    --creme: #FBF6EE;
+    --terracota: #C1682D;
+    --terracota-hover: #A2551F;
+    --sombra: rgba(62, 39, 35, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 10;
+    background-color: var(--creme);
+    color: var(--marrom-escuro);
+    font-family: 'Nunito Sans', sans-serif;
+}
+
+/* ---------- Cabeçalho ---------- */
+.topo {
+    background-color: var(--marrom-escuro);
+    color: var(--areia);
+    padding: 22px 20px;
+}
+
+.topo-conteudo {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+}
+
+.marca {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+}
+
+.subtitulo {
+    opacity: 0.75;
+    font-style: italic;
+}
+
+/* ---------- Objetos na Vitrine ---------- */
+.vitrine {
+    max-width: 700px;
+    margin: 50px auto 30px;
+    padding: 0 20px;
+    text-align: center;
+    animation: aparecer 0.8s ease-out;
+}
+
+.vitrine h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 2.4rem;
+    margin-bottom: 10px;
+    color: var(--marrom-escuro);
+}
+
+.vitrine p {
+    color: var(--marrom-medio);
+    font-size: 1.05rem;
+}
+
+/* ---------- Grid de produtos ---------- */
+.produtos-grid {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 28px;
+}
+
+.carregando {
+    text-align: center;
+    grid-column: 1 / -1;
+    color: var(--marrom-medio);
+}
+
+/* ---------- Card de produto ---------- */
+.produto-card {
+    background-color: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px var(--sombra);
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: aparecer-card 0.5s ease forwards;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.produto-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px var(--sombra);
+}
+
+.produto-imagem-wrap {
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+}
+
+.produto-imagem-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.produto-card:hover .produto-imagem-wrap img {
+    transform: scale(1.08);
+}
+
+.produto-info {
+    padding: 18px 20px 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.produto-nome {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    margin: 0 0 8px;
+    color: var(--marrom-escuro);
+}
+
+.produto-descricao {
+    font-size: 0.9rem;
+    color: var(--marrom-medio);
+    line-height: 1.4;
+    margin: 0 0 14px;
+    flex: 1;
+}
+
+.produto-preco {
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--terracota);
+    margin: 0 0 14px;
+}
+
+.botao-comprar {
+    background-color: var(--terracota);
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.botao-comprar:hover {
+    background-color: var(--terracota-hover);
+}
+
+.botao-comprar:active {
+    transform: scale(0.96);
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--marrom-medio);
+    font-size: 0.85rem;
+}
+
+/* ---------- Animações ---------- */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes aparecer-card {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* # Glossário das At-Rules (@) do CSS
+
+At-rules são instruções especiais em CSS que controlam **comportamento**, não estilo direto de um elemento. Toda começa com `@` seguido de uma palavra-chave.
+
+---
+
+## As mais usadas no dia a dia
+
+### `@media`
+Aplica um bloco de CSS só quando uma condição sobre a tela/dispositivo é verdadeira. A base da responsividade.
+
+@media (max-width: 640px) {
+  .hero h1 { font-size: 1.8rem; }
+}
+
+
+
+
+### `@keyframes`
+Define os passos de uma animação, que depois é usada com a propriedade `animation`.
+
+@keyframes aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+
+
+
+### `@font-face`
+Registra uma fonte customizada (arquivo próprio, não do Google Fonts) para usar no site.
+
+@font-face {
+  font-family: 'MinhaFonte';
+  src: url('minhafonte.woff2') format('woff2');
+}
+
+
+
+
+### `@import`
+Importa outro arquivo CSS (ou fonte) para dentro do arquivo atual. Deve ficar no topo do arquivo, antes de qualquer outra regra.
+
+@import url('reset.css');
+@import url('https://fonts.googleapis.com/css2?family=Inter');
+```
+⚠️ Tem uma desvantagem de performance: cada `@import` gera uma requisição extra e bloqueia o carregamento. Por isso, no HTML, geralmente se prefere `<link>` no `<head>` em vez de `@import`.
+
+
+
+
+
+## Para funcionalidades modernas / condicionais
+
+### `@supports`
+Aplica um bloco de CSS só se o navegador suportar determinada propriedade — útil para dar um "plano B" (fallback).
+
+@supports (display: grid) {
+  .produtos-grid { display: grid; }
+}
+@supports not (display: grid) {
+  .produtos-grid { display: flex; flex-wrap: wrap; }
+}
+
+
+
+
+### `@container`
+Parecido com `@media`, mas a condição é baseada no tamanho do **elemento pai** (container), não da tela inteira. Permite componentes verdadeiramente responsivos, independente de onde são colocados na página.
+
+.card-wrapper { container-type: inline-size; }
+
+@container (min-width: 400px) {
+  .produto-card { flex-direction: row; }
+}
+
+
+
+
+### `@layer`
+Organiza o CSS em "camadas" de prioridade explícitas, ajudando a controlar conflitos de especificidade sem precisar de `!important`.
+
+@layer reset, base, componentes, utilitarios;
+
+@layer base {
+  body { font-family: sans-serif; }
+}
+
+
+
+
+### `@scope`
+Limita onde um bloco de estilos se aplica dentro do HTML, evitando que regras "vazem" para fora de um componente. (Recurso mais recente, checar suporte do navegador antes de usar.)
+
+@scope (.produto-card) to (.produto-imagem-wrap) {
+  img { border-radius: 8px; }
+}
+
+
+
+
+### `@starting-style`
+Define o estado inicial de um elemento antes de uma transição, permitindo animar propriedades como `display` (ex: um elemento que estava com `display: none` aparecendo suavemente).
+
+@starting-style {
+  .modal { opacity: 0; }
+}
+
+
+
+
+## Para customizar valores e variáveis
+
+### `@property`
+Registra uma variável CSS customizada com tipo definido (número, cor, ângulo etc.), o que permite **animar** variáveis que normalmente não seriam animáveis.
+
+@property --angulo {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+
+
+
+### `@counter-style`
+Cria um estilo customizado de numeração/marcador para listas, além dos padrões (`decimal`, `disc`, `roman` etc.).
+
+@counter-style estrelas {
+  system: cyclic;
+  symbols: "★";
+  suffix: " ";
+}
+
+
+
+
+### `@font-feature-values`
+Dá nomes amigáveis para recursos avançados de uma fonte OpenType (como variantes estilísticas), para usar com `font-variant-alternates`.
+
+@font-feature-values MinhaFonte {
+  @styleset {
+    estilo-alternativo: 1;
+  }
+}
+
+
+
+
+### `@font-palette-values`
+Define paletas de cores customizadas para fontes coloridas (color fonts), como emojis vetoriais.
+
+@font-palette-values --paleta-cafe {
+  font-family: 'MinhaFonteColorida';
+  base-palette: 1;
+}
+
+
+
+
+## Estruturais / metadados
+
+### `@charset`
+Declara a codificação de caracteres do arquivo CSS. Precisa ser a **primeiríssima linha** do arquivo, sem nada antes.
+
+@charset "UTF-8";
+
+
+
+
+### `@namespace`
+Define um namespace XML, usado principalmente ao estilizar SVG embutido em HTML. Raramente usado no dia a dia.
+
+@namespace svg url(http://www.w3.org/2000/svg);
+
+
+
+
+### `@page`
+Define estilos específicos para quando a página é impressa (ex: margens da folha).
+
+@page {
+  margin: 2cm;
+}
+
+
+
+
+## Descontinuadas (evitar em projetos novos)
+
+
+### `@viewport` ❌
+Tentava controlar o zoom/viewport via CSS. Foi abandonada — hoje isso é feito pela tag `<meta name="viewport">` no HTML.
+
+
+### `@document` ❌
+Permitia aplicar estilos baseados na URL da página. Nunca teve suporte amplo e foi removida das especificações.
+
+---
+
+## Tabela-resumo
+
+| At-rule | Categoria | Uso comum |
+|---|---|---|
+| `@media` | Condicional | Responsividade |
+| `@keyframes` | Animação | Animações customizadas |
+| `@font-face` | Recurso | Fontes customizadas |
+| `@import` | Estrutural | Importar outro CSS |
+| `@supports` | Condicional | Fallback de features |
+| `@container` | Condicional | Responsividade por componente |
+| `@layer` | Organização | Controle de prioridade/cascata |
+| `@scope` | Organização | Isolar estilos por região |
+| `@starting-style` | Animação | Estado inicial p/ transições |
+| `@property` | Variáveis | Variáveis CSS tipadas/animáveis |
+| `@counter-style` | Recurso | Marcadores de lista customizados |
+| `@font-feature-values` | Recurso | Variantes de fonte OpenType |
+| `@font-palette-values` | Recurso | Paletas de color fonts |
+| `@charset` | Metadado | Codificação do arquivo |
+| `@namespace` | Metadado | Namespace XML/SVG |
+| `@page` | Metadado | Estilo de impressão |
+| `@viewport` | ❌ Descontinuada | — |
+| `@document` | ❌ Descontinuada | — |
+
+No seu projeto do "Cantinho do Café", você já usa duas: `@keyframes` (as animações `aparecer` e `aparecer-card`) e `@media` (a regra de `prefers-reduced-motion`). Se um dia quiser deixar os cards de produto responsivos por si só, independente da largura da tela, `@container` seria o próximo passo natural. */
